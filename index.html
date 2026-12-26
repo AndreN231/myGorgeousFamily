@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a0f14" />
+  <meta name="description" content="A heartfelt Happy Holidays digital greeting card made with love for Mom and Dad." />
+  <meta property="og:title" content="Happy Holidays, Mom &amp; Dad" />
+  <meta property="og:description" content="Open your gift — a holiday card filled with love, memories, and a prayer for the future." />
+  <meta property="og:type" content="website" />
+  <title>Happy Holidays · For Mom &amp; Dad</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Side chapter dots (shown once the gift is opened) -->
+  <nav class="chapter-nav" id="chapterNav" aria-label="Card sections">
+    <a href="#opening" class="chapter-dot active" data-section="opening" aria-label="The Opening">
+      <span class="dot-label">Opening</span>
+    </a>
+    <a href="#message" class="chapter-dot" data-section="message" aria-label="The Message">
+      <span class="dot-label">Message</span>
+    </a>
+    <a href="#memories" class="chapter-dot" data-section="memories" aria-label="My Gorgeous family">
+      <span class="dot-label">Memories</span>
+    </a>
+    <a href="#prayer" class="chapter-dot" data-section="prayer" aria-label="A Prayer for the Future">
+      <span class="dot-label">Prayer</span>
+    </a>
+    <a href="#ending" class="chapter-dot" data-section="ending" aria-label="The Ending">
+      <span class="dot-label">Forever</span>
+    </a>
+  </nav>
+
+  <!-- Subtle falling snow & twinkling stars overlay for the night sections -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: THE OPENING
+         ========================================================= -->
+    <section id="opening" class="section section-opening" aria-label="The opening greeting card">
+      <div class="opening-glow" aria-hidden="true"></div>
+      <div class="opening-sparkles" id="openingSparkles" aria-hidden="true"></div>
+
+      <div class="opening-content">
+        <p class="eyebrow">Happy Holidays &middot; 2026</p>
+        <h1 class="opening-title">A Gift For Mom&nbsp;&amp;&nbsp;Dad</h1>
+        <p class="opening-subtitle">Wrapped with love, gratitude, and every warm memory we share.</p>
+
+        <!-- 3D Envelope -->
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your holiday envelope">
+            <div class="envelope-shadow" aria-hidden="true"></div>
+            <div class="envelope-back" aria-hidden="true"></div>
+
+            <!-- The card that rises out when opened -->
+            <div class="letter-card" aria-hidden="true">
+              <div class="letter-card-border">
+                <span class="letter-card-ornament">&#10022;</span>
+                <p class="letter-card-script">Happy Holidays</p>
+                <p class="letter-card-to">Dearest Mom &amp; Dad</p>
+                <div class="letter-card-line"></div>
+                <p class="letter-card-note">A little keepsake made just for you</p>
+              </div>
+            </div>
+
+            <!-- Envelope front pocket flaps -->
+            <div class="envelope-left" aria-hidden="true"></div>
+            <div class="envelope-right" aria-hidden="true"></div>
+            <div class="envelope-bottom" aria-hidden="true"></div>
+            <div class="envelope-stamp" aria-hidden="true">
+              <span>2026</span>
+              <small>With Love</small>
+            </div>
+            <div class="envelope-address" aria-hidden="true">
+              <span>To:</span>
+              <strong>My Dearest Parents</strong>
+            </div>
+
+            <!-- Top flap that folds open -->
+            <div class="envelope-flap" aria-hidden="true"></div>
+
+            <!-- Wax seal -->
+            <div class="wax-seal" id="waxSeal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="wax-seal-heart" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="gift-btn" id="openGiftBtn">
+          <span class="gift-btn-shimmer" aria-hidden="true"></span>
+          <span class="gift-btn-text">Open your gift</span>
+          <svg class="gift-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <p class="opening-hint" id="openingHint">Tap the button or wax seal to unwrap</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: THE MESSAGE
+         ========================================================= -->
+    <section id="message" class="section section-message" aria-label="Holiday message">
+      <div class="stars-layer" id="starsLayer" aria-hidden="true"></div>
+
+      <div class="message-wrapper reveal">
+        <p class="section-eyebrow light">With Gratitude</p>
+        <h2 class="section-heading script-heading gold-text">A Letter From My Heart</h2>
+
+        <article class="letter-frame" id="letterFrame" title="Click to reveal full message">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <div class="letter-crest" aria-hidden="true">
+            <svg viewBox="0 0 120 24" width="120" height="24">
+              <line x1="4" y1="12" x2="46" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+              <path d="M60 3l2.1 6.4H69l-5.5 4 2.1 6.4L60 15.8l-5.6 4 2.1-6.4-5.5-4h6.9L60 3z" fill="currentColor" />
+              <line x1="74" y1="12" x2="116" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+            </svg>
+          </div>
+
+          <div class="typewriter-body" id="typewriterBody" aria-live="polite">
+            <p class="message-paragraph" id="typedP1"></p>
+            <p class="message-paragraph" id="typedP2"></p>
+          </div>
+
+          <div class="message-signature" id="messageSignature">
+            <span class="signature-rule" aria-hidden="true"></span>
+            <p>With all my love, always</p>
+          </div>
+
+          <div class="message-controls">
+            <button type="button" class="text-btn" id="skipTypingBtn">Show full letter</button>
+            <button type="button" class="text-btn" id="replayTypingBtn" hidden>Replay typewriter</button>
+          </div>
+        </article>
+
+        <a href="#memories" class="scroll-cue light" aria-label="Scroll to family memories">
+          <span>Our Memories</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: THE MEMORIES
+         ========================================================= -->
+    <section id="memories" class="section section-memories" aria-label="Family photo gallery">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="memories-container">
+        <header class="memories-header reveal">
+          <p class="section-eyebrow dark">Family Memories</p>
+          <h2 class="section-heading script-heading wine-text">My Gorgeous family</h2>
+          <div class="divider-flourish dark" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="memories-subtitle">Moments of warmth, laughter, and love that I will treasure forever. Tap any photo to view it up close.</p>
+        </header>
+
+        <div class="polaroid-grid" id="polaroidGrid">
+          <!-- Polaroid 1 -->
+          <figure class="polaroid reveal-card" style="--tilt: -2.2deg; --delay: 0.04s" data-index="0">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Always glowing together">
+              <div class="polaroid-photo">
+                <img src="./WhatsApp%20Image%202026-12-26%20at%2050.11.jpeg" alt="Mom and Dad smiling warmly together in the kitchen" style="object-position: center 20%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Always glowing together</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 2 -->
+          <figure class="polaroid reveal-card" style="--tilt: 1.8deg; --delay: 0.1s" data-index="1">
+            <span class="polaroid-tape gold" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Sharp, classy and in love">
+              <div class="polaroid-photo">
+                <img src="./nana%20no%20darli.jpeg" alt="Mom and Dad dressed up together smiling at an event" style="object-position: center 16%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Sharp, classy &amp; in love</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 3 -->
+          <figure class="polaroid reveal-card" style="--tilt: -1.4deg; --delay: 0.16s" data-index="2">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: All smiles with Dad">
+              <div class="polaroid-photo">
+                <img src="./mina%20no%20dadda%20(2).jpeg" alt="Smiling warmly beside Dad wearing a straw hat" style="object-position: center 20%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">All smiles with Dad</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 4 -->
+          <figure class="polaroid reveal-card" style="--tilt: 2.5deg; --delay: 0.08s" data-index="3">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Never a dull moment">
+              <div class="polaroid-photo">
+                <img src="./WhatsApp%20Image%202026-12-26%20at%2000.571.jpeg" alt="Mom and Dad laughing and being playful outdoors on a sunny day" style="object-position: center 16%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Never a dull moment</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 5 -->
+          <figure class="polaroid reveal-card" style="--tilt: -2.6deg; --delay: 0.14s" data-index="4">
+            <span class="polaroid-tape gold" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: On the road together">
+              <div class="polaroid-photo">
+                <img src="./mam%20no%20darli.jpeg" alt="Family selfie inside the car on a road trip" style="object-position: center 25%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">On the road together</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 6 -->
+          <figure class="polaroid reveal-card" style="--tilt: 1.5deg; --delay: 0.2s" data-index="5">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Pure joy and laughter">
+              <div class="polaroid-photo">
+                <img src="./mina%20no%20dadda.jpeg" alt="Joyful moment laughing alongside Dad" style="object-position: center 18%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Pure joy &amp; laughter</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 7 -->
+          <figure class="polaroid reveal-card" style="--tilt: -1.7deg; --delay: 0.1s" data-index="6">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Car selfie chronicles">
+              <div class="polaroid-photo">
+                <img src="./mama%20no%20darli.jpeg" alt="Candid selfie with Mom and Dad in the car" style="object-position: center 22%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Car selfie chronicles</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 8 -->
+          <figure class="polaroid reveal-card" style="--tilt: 2.2deg; --delay: 0.16s" data-index="7">
+            <span class="polaroid-tape gold" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Cozy moments at home">
+              <div class="polaroid-photo">
+                <img src="./WhatsApp%20Image%202026-12-26%20at%2001.01.29.jpeg" alt="Cozy selfie of Mom and Dad at home" style="object-position: center 12%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Cozy moments at home</figcaption>
+            </button>
+          </figure>
+
+          <!-- Polaroid 9 -->
+          <figure class="polaroid reveal-card" style="--tilt: -2.0deg; --delay: 0.22s" data-index="8">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-frame" aria-label="View photo: Good times in the kitchen">
+              <div class="polaroid-photo">
+                <img src="./gorgeous%20girl.jpeg" alt="Candid smiling moment together in the kitchen" style="object-position: center 62%;" loading="lazy" />
+              </div>
+              <figcaption class="polaroid-caption">Good times in the kitchen</figcaption>
+            </button>
+          </figure>
+        </div>
+
+        <a href="#prayer" class="scroll-cue dark" aria-label="Scroll to prayer for the future">
+          <span>A Prayer For You</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: A PRAYER FOR THE FUTURE
+         ========================================================= -->
+    <section id="prayer" class="section section-prayer" aria-label="A prayer for your marriage">
+      <div class="prayer-rays" aria-hidden="true"></div>
+      <div class="prayer-motes" id="prayerMotes" aria-hidden="true"></div>
+
+      <div class="prayer-wrapper reveal">
+        <p class="section-eyebrow light">For Your Marriage</p>
+        <h2 class="section-heading script-heading gold-text">A Prayer for the Future</h2>
+
+        <div class="prayer-arch">
+          <div class="prayer-arch-inner">
+            <div class="prayer-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="32" cy="32" r="24" opacity="0.35" />
+                <path d="M32 14v36M22 24h20" stroke-linecap="round" />
+                <path d="M32 8l1.6 3.5L37 13l-3.4 1.5L32 18l-1.6-3.5L27 13l3.4-1.5L32 8z" fill="currentColor" stroke="none" opacity="0.9" />
+              </svg>
+            </div>
+
+            <blockquote class="prayer-quote">
+              &ldquo;I pray that God blesses your marriage with many more years of love, happiness and success..&rdquo;
+            </blockquote>
+
+            <div class="prayer-divider" aria-hidden="true">
+              <span></span>
+              <span class="prayer-diamond">&#10022;</span>
+              <span></span>
+            </div>
+
+            <button type="button" class="amen-btn" id="amenBtn">
+              <span>Amen</span>
+            </button>
+
+            <p class="prayer-blessing" id="prayerBlessing" aria-live="polite">
+              May your love grow deeper, brighter, and stronger with every passing year.
+            </p>
+          </div>
+        </div>
+
+        <a href="#ending" class="scroll-cue light" aria-label="Scroll to the ending message">
+          <span>One Last Thing</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: THE ENDING
+         ========================================================= -->
+    <section id="ending" class="section section-ending" aria-label="Closing love message">
+      <div class="ending-glow" aria-hidden="true"></div>
+      <div class="ending-particles" id="endingParticles" aria-hidden="true"></div>
+
+      <div class="ending-wrapper reveal">
+        <p class="section-eyebrow light">Always &amp; Forever</p>
+        <h2 class="ending-message">I love you both with everything in me.</h2>
+
+        <button type="button" class="heart-stage" id="bigHeartBtn" aria-label="Animated beating heart — tap for a shower of love">
+          <span class="heart-halo heart-halo-1" aria-hidden="true"></span>
+          <span class="heart-halo heart-halo-2" aria-hidden="true"></span>
+          <span class="heart-halo heart-halo-3" aria-hidden="true"></span>
+          <svg class="big-heart" viewBox="0 0 120 110" role="img" aria-label="Red heart">
+            <defs>
+              <radialGradient id="heartGrad" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#ff6b81" />
+                <stop offset="42%" stop-color="#e32245" />
+                <stop offset="82%" stop-color="#a8102d" />
+                <stop offset="100%" stop-color="#6d081c" />
+              </radialGradient>
+              <linearGradient id="heartSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd5dc" stop-opacity="0.7" />
+                <stop offset="48%" stop-color="#ffffff" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+              <filter id="heartGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#ff2d55" flood-opacity="0.55" />
+              </filter>
+            </defs>
+            <path
+              filter="url(#heartGlow)"
+              fill="url(#heartGrad)"
+              d="M60 101C57.5 98.7 10 62.6 10 35.4 10 18.6 23.1 6 39.2 6c9.2 0 17.5 4.4 20.8 11.4C63.3 10.4 71.6 6 80.8 6 96.9 6 110 18.6 110 35.4 110 62.6 62.5 98.7 60 101z"
+            />
+            <path
+              fill="url(#heartSheen)"
+              d="M39.2 12.5c-12 0-21.5 9.2-21.5 22 0 1.8.2 3.6.6 5.3 4.3-11.2 14.2-19 26.8-20.3 3.4-.3 6.6-.1 9.5.7-3.4-4.7-9.1-7.7-15.4-7.7z"
+            />
+          </svg>
+        </button>
+
+        <p class="heart-tap-hint">Tap the heart for extra love</p>
+
+        <div class="ending-footer">
+          <p class="ending-signoff">Happy Holidays &middot; 2026</p>
+          <div class="ending-actions">
+            <button type="button" class="pill-btn primary" id="replayCardBtn">Replay From Beginning</button>
+            <a href="#memories" class="pill-btn ghost">View Our Memories</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+    <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+    <figure class="lightbox-content">
+      <div class="lightbox-polaroid">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </div>
+      <p class="lightbox-counter" id="lightboxCounter"></p>
+    </figure>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
